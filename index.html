@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistemas de gestión a medida y automatizaciones | BSE</title>
+<meta name="description" content="BSE Buenos Sistemas Empresariales: sistemas de gestión a medida y automatizaciones para empresas. Pedí tu diagnóstico inicial.">
+<style>
+:root{--azul:#0b2545;--acento:#1463ff;--claro:#f4f7fb;--texto:#1d2733;--gris:#5b6775;--borde:#dde4ee}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--texto);line-height:1.6;background:#fff}
+.wrap{max-width:1080px;margin:auto;padding:0 20px}
+a{color:var(--acento)}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--borde);z-index:10}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+.logo{font-weight:800;font-size:1.5rem;color:var(--azul);text-decoration:none;line-height:1.1}
+.logo small{display:block;font-size:.68rem;font-weight:500;color:var(--gris)}
+nav{display:flex;gap:22px;align-items:center}
+nav a{text-decoration:none;color:var(--texto);font-size:.95rem}
+.btn{display:inline-block;background:var(--acento);color:#fff!important;border:0;border-radius:8px;padding:13px 22px;font:600 1rem/1.2 inherit;font-family:inherit;text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(1.1)}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn.borde{background:transparent;border:2px solid #fff}
+.hero{background:linear-gradient(135deg,var(--azul),#163f75);color:#fff;padding:80px 0}
+.hero h1{font-size:clamp(2rem,5vw,3.1rem);line-height:1.15;max-width:760px}
+.hero p{font-size:1.15rem;max-width:620px;margin:18px 0 30px;color:#d6e2f3}
+.acciones{display:flex;flex-wrap:wrap;gap:12px}
+section{padding:68px 0;scroll-margin-top:68px}
+section.alt{background:var(--claro)}
+h2{font-size:clamp(1.6rem,3.5vw,2.1rem);color:var(--azul);line-height:1.2;margin-bottom:10px}
+.sub{color:var(--gris);margin-bottom:34px;max-width:640px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.card{background:#fff;border:1px solid var(--borde);border-radius:12px;padding:26px}
+.card h3{color:var(--azul);margin-bottom:8px;font-size:1.12rem}
+.num{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--azul);color:#fff;font-weight:700;margin-bottom:12px}
+details{background:#fff;border:1px solid var(--borde);border-radius:10px;padding:16px 20px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:600}
+details p{margin-top:10px;color:var(--gris)}
+.contacto{display:grid;grid-template-columns:1fr 1.2fr;gap:40px}
+form{background:#fff;border:1px solid var(--borde);border-radius:12px;padding:26px}
+label{display:block;font-weight:600;font-size:.92rem;margin-bottom:14px}
+input,select,textarea{width:100%;margin-top:5px;padding:11px 12px;border:1px solid var(--borde);border-radius:8px;font:inherit;font-weight:400;background:#fff;color:var(--texto)}
+.check{display:flex;gap:10px;font-weight:400;align-items:flex-start}
+.check input{width:auto;margin-top:6px}
+.oculto{position:absolute;left:-9999px}
+#estado{margin-top:14px;font-weight:600}
+#gracias{background:#fff;border:2px solid #1a9c5b;border-radius:12px;padding:40px;text-align:center}
+footer{background:var(--azul);color:#c9d6ea;padding:36px 0;font-size:.92rem}
+footer a{color:#fff}
+dialog{margin:auto;max-width:640px;width:92%;max-height:85vh;border:0;border-radius:12px;padding:28px}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+dialog h3{margin:16px 0 4px;color:var(--azul);font-size:1rem}
+#wa{position:fixed;right:18px;bottom:18px;background:#128c4a;border-radius:40px;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:20}
+[hidden]{display:none!important}
+@media(max-width:760px){nav a:not(.btn){display:none}.contacto{grid-template-columns:1fr}.hero{padding:54px 0}}
+
+/* diseño */
+:root{--azul:#081a33;--acento:#1557e6;--claro:#f5f7fb}
+h1,h2{letter-spacing:-.025em}
+.logo{display:flex;align-items:center;gap:10px}
+.logo svg{width:42px;height:42px;flex:none}
+.logo span{display:block}
+.hero{background:radial-gradient(900px 500px at 85% 10%,#1b4a9a 0,transparent 60%),var(--azul);padding:92px 0}
+.hero .wrap{display:grid;grid-template-columns:1.15fr 1fr;gap:52px;align-items:center}
+.hero h1{font-size:clamp(2.1rem,4.4vw,3.2rem)}
+.etiqueta{display:inline-block;border:1px solid #ffffff40;border-radius:30px;padding:5px 14px;font-size:.85rem;margin-bottom:20px;color:#cfe0ff}
+.panel{background:#fff;color:var(--texto);border-radius:16px;padding:20px;box-shadow:0 30px 60px #0006}
+.panel .top{display:flex;justify-content:space-between;font-weight:700;font-size:.9rem;margin-bottom:14px}
+.panel .top em{font-style:normal;font-weight:500;color:var(--gris);font-size:.75rem}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.kpis div{background:var(--claro);border-radius:10px;padding:10px;font-size:.75rem;color:var(--gris)}
+.kpis b{display:block;font-size:1.25rem;color:var(--azul)}
+.barras{display:flex;align-items:flex-end;gap:10px;height:120px;margin:18px 0;border-bottom:1px solid var(--borde)}
+.barras i{flex:1;background:linear-gradient(#4b86ff,#1557e6);border-radius:5px 5px 0 0}
+.fila{display:flex;justify-content:space-between;font-size:.82rem;padding:8px 0;border-top:1px solid var(--borde)}
+.fila span:last-child{color:#0f7a46;font-weight:600}
+.franja{border-bottom:1px solid var(--borde)}
+.franja .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:20px;padding-bottom:20px;font-weight:600;color:var(--azul)}
+.franja span::before{content:"✓";color:var(--acento);margin-right:8px}
+section{padding:88px 0}
+.card{box-shadow:0 6px 20px #0b25450d;transition:transform .2s,box-shadow .2s}
+#servicios .card:hover{transform:translateY(-4px);box-shadow:0 16px 34px #0b25451f}
+.ico{width:46px;height:46px;padding:11px;border-radius:12px;background:#e8efff;color:var(--acento);margin-bottom:16px}
+.num{background:var(--acento)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero{padding:56px 0}.franja .wrap{flex-direction:column}}
+@media(min-width:900px){#proceso .grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#inicio"><svg viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="10" fill="#1557e6"/><path d="M11 29V19M21 29V12M31 29V23" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg><span>BSE<small>Buenos Sistemas Empresariales</small></span></a>
+    <nav>
+      <a href="#servicios">Servicios</a>
+      <a href="#proceso">Cómo trabajamos</a>
+      <a href="#preguntas">Preguntas</a>
+      <a class="btn" href="#contacto">Consultar</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+      <span class="etiqueta">Software a medida para empresas</span>
+      <h1>Sistemas de gestión a medida y automatizaciones para tu empresa</h1>
+      <p>Dejá de depender de planillas sueltas y tareas repetidas. Desarrollamos herramientas que se adaptan a la forma en que trabaja tu negocio.</p>
+      <div class="acciones">
+        <a class="btn" href="#contacto">Pedir diagnóstico inicial</a>
+        <a class="btn borde tel" href="#">Llamar ahora</a>
+      </div>
+      </div>
+      <div class="panel" role="img" aria-label="Ejemplo ilustrativo de un tablero de gestión">
+        <div class="top"><span>Panel de gestión</span><em>Ejemplo ilustrativo</em></div>
+        <div class="kpis"><div>Pedidos hoy<b>24</b></div><div>Por cobrar<b>8</b></div><div>Stock bajo<b>3</b></div></div>
+        <div class="barras"><i style="height:42%"></i><i style="height:58%"></i><i style="height:50%"></i><i style="height:70%"></i><i style="height:64%"></i><i style="height:86%"></i><i style="height:96%"></i></div>
+        <div class="fila"><span>Reporte semanal</span><span>Enviado solo</span></div>
+        <div class="fila"><span>Aviso de vencimientos</span><span>Automatizado</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="franja"><div class="wrap"><span>Desarrollo a medida</span><span>Entrega por etapas</span><span>Capacitación a tu equipo</span><span>Soporte posterior</span></div></div>
+
+  <section id="servicios">
+    <div class="wrap">
+      <h2>Qué hacemos</h2>
+      <p class="sub">Soluciones pensadas para tus procesos, no un paquete genérico.</p>
+      <div class="grid">
+        <article class="card"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v12H3zM8 20h8M12 16v4"/></svg><h3>Sistemas de gestión a medida</h3><p>Ventas, stock, compras, clientes y administración en un solo lugar.</p></article>
+        <article class="card"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><h3>Automatización de procesos</h3><p>Tareas repetitivas como cargas de datos, avisos y reportes que se hacen solas.</p></article>
+        <article class="card"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 15l6-6M8 11l-3 3a4 4 0 0 0 5 5l3-3M16 13l3-3a4 4 0 0 0-5-5l-3 3"/></svg><h3>Integraciones</h3><p>Conectamos tus sistemas, planillas y servicios para no cargar dos veces lo mismo.</p></article>
+        <article class="card"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><h3>Tableros y reportes</h3><p>Los números de tu empresa actualizados y claros para decidir mejor.</p></article>
+        <article class="card"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M17 8l2 2 3-4"/></svg><h3>Gestión de clientes</h3><p>Seguimiento de consultas, presupuestos y cobranzas sin que nada se pierda.</p></article>
+        <article class="card"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></svg><h3>Soporte y mejoras</h3><p>Acompañamiento después de la entrega para que el sistema crezca con vos.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="proceso" class="alt">
+    <div class="wrap">
+      <h2>Cómo trabajamos</h2>
+      <p class="sub">Un proceso por etapas, para que sepas qué vas a recibir antes de avanzar.</p>
+      <div class="grid">
+        <div class="card"><span class="num">1</span><h3>Diagnóstico</h3><p>Relevamos cómo trabajan hoy y dónde se pierde tiempo.</p></div>
+        <div class="card"><span class="num">2</span><h3>Propuesta</h3><p>Definimos alcance, plazos y presupuesto.</p></div>
+        <div class="card"><span class="num">3</span><h3>Desarrollo</h3><p>Construimos por etapas y vas probando los avances.</p></div>
+        <div class="card"><span class="num">4</span><h3>Puesta en marcha</h3><p>Implementamos, capacitamos a tu equipo y damos soporte.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="preguntas">
+    <div class="wrap">
+      <h2>Preguntas frecuentes</h2>
+      <p class="sub">Lo que conviene saber antes de empezar.</p>
+      <details><summary>¿Sirve para una empresa chica?</summary><p>Sí. Se puede empezar por el proceso que más problemas genera y sumar módulos después.</p></details>
+      <details><summary>¿Cuánto cuesta un sistema a medida?</summary><p>Depende del alcance. Después del diagnóstico recibís un presupuesto detallado.</p></details>
+      <details><summary>¿Cuánto demora?</summary><p>Varía según la complejidad. El plazo se define en la propuesta y se entrega por etapas.</p></details>
+      <details><summary>¿Puedo usar los datos que ya tengo en Excel?</summary><p>En general se pueden importar. Lo revisamos durante el diagnóstico.</p></details>
+    </div>
+  </section>
+
+  <section id="contacto" class="alt">
+    <div class="wrap contacto">
+      <div>
+        <h2>Contanos qué necesitás</h2>
+        <p class="sub">Completá el formulario y te contactamos para entender tu caso.</p>
+        <p><strong>Teléfono:</strong> <a class="tel tel-texto" href="#"></a></p>
+        <p><strong>Email:</strong> <a class="mail mail-texto" href="#"></a></p>
+      </div>
+      <div>
+        <form id="form" method="POST">
+          <label>Nombre y apellido *<input name="nombre" autocomplete="name" required></label>
+          <label>Empresa<input name="empresa" autocomplete="organization"></label>
+          <label>Email *<input type="email" name="email" autocomplete="email" required></label>
+          <label>Teléfono *<input type="tel" name="telefono" autocomplete="tel" required></label>
+          <label>¿Qué necesitás?
+            <select name="servicio">
+              <option>Sistema de gestión a medida</option>
+              <option>Automatización de procesos</option>
+              <option>Integración entre sistemas</option>
+              <option>Todavía no lo sé</option>
+            </select>
+          </label>
+          <label>Mensaje *<textarea name="mensaje" rows="4" required></textarea></label>
+          <input class="oculto" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label class="check"><input type="checkbox" required><span>Acepto la <a href="#" class="ver-privacidad">política de privacidad</a>.</span></label>
+          <button class="btn" type="submit">Enviar consulta</button>
+          <p id="estado" role="status"></p>
+        </form>
+        <div id="gracias" hidden tabindex="-1">
+          <h2>¡Gracias!</h2>
+          <p>Recibimos tu consulta. Te vamos a contactar a la brevedad.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>BSE Buenos Sistemas Empresariales</strong></p>
+    <p><a class="tel tel-texto" href="#"></a> · <a class="mail mail-texto" href="#"></a></p>
+    <p><a href="#" class="ver-privacidad">Política de privacidad</a> · © <span id="anio"></span></p>
+  </div>
+</footer>
+
+<a id="wa" class="btn" target="_blank" rel="noopener" hidden>WhatsApp</a>
+
+<dialog id="privacidad">
+  <h2>Política de privacidad</h2>
+  <h3>Responsable</h3><p>BSE Buenos Sistemas Empresariales. Contacto: <a class="mail mail-texto" href="#"></a>.</p>
+  <h3>Qué datos recolectamos</h3><p>Los que completás en el formulario (nombre, empresa, email, teléfono y mensaje) y, si llegás desde un anuncio, los identificadores de campaña incluidos en la dirección.</p>
+  <h3>Para qué los usamos</h3><p>Para responder tu consulta, preparar propuestas y medir el resultado de nuestra publicidad. No vendemos tus datos.</p>
+  <h3>Servicios de terceros</h3><p>El formulario se envía mediante FormSubmit. Podemos usar Google Ads, que emplea cookies para medir conversiones. Podés bloquearlas desde tu navegador.</p>
+  <h3>Tus derechos</h3><p>Podés pedir el acceso, la rectificación o la eliminación de tus datos escribiéndonos por email, conforme a la Ley 25.326. La Agencia de Acceso a la Información Pública es el órgano de control y atiende denuncias y reclamos.</p>
+  <form method="dialog" style="border:0;padding:20px 0 0"><button class="btn">Cerrar</button></form>
+</dialog>
+
+<script>
+/* ========= COMPLETAR ACÁ ========= */
+const CONFIG = {
+  telefono: "114355223",
+  telefonoLink: "+54114355223",
+  email: "bsesistemas@gmail.com",
+  whatsapp: "",            // ej: "54911XXXXXXXX" (solo números). Vacío = botón oculto
+  googleAdsId: "",         // ej: "AW-123456789"
+  conversionFormulario: "",// etiqueta de conversión del formulario
+  conversionLlamada: ""    // etiqueta de conversión de clic en teléfono
+};
+/* ================================= */
+
+const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
+$$(".tel").forEach(a => a.href = "tel:" + CONFIG.telefonoLink);
+$$(".tel-texto").forEach(a => a.textContent = CONFIG.telefono);
+$$(".mail").forEach(a => a.href = "mailto:" + CONFIG.email);
+$$(".mail-texto").forEach(a => a.textContent = CONFIG.email);
+$("#anio").textContent = new Date().getFullYear();
+
+if (CONFIG.whatsapp) {
+  $("#wa").hidden = false;
+  $("#wa").href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent("Hola BSE, quiero consultar por un sistema para mi empresa.");
+}
+
+window.dataLayer = window.dataLayer || [];
+function gtag(){ dataLayer.push(arguments); }
+if (CONFIG.googleAdsId) {
+  const s = document.createElement("script");
+  s.async = true;
+  s.src = "https://www.googletagmanager.com/gtag/js?id=" + CONFIG.googleAdsId;
+  document.head.appendChild(s);
+  gtag("js", new Date());
+  gtag("config", CONFIG.googleAdsId);
+}
+function conversion(etiqueta){
+  if (CONFIG.googleAdsId && etiqueta) gtag("event", "conversion", { send_to: CONFIG.googleAdsId + "/" + etiqueta });
+}
+$$(".tel").forEach(a => a.addEventListener("click", () => conversion(CONFIG.conversionLlamada)));
+
+$$(".ver-privacidad").forEach(a => a.addEventListener("click", e => { e.preventDefault(); $("#privacidad").showModal(); }));
+if (location.hash === "#privacidad") $("#privacidad").showModal();
+
+const form = $("#form");
+form.action = "https://formsubmit.co/" + CONFIG.email;
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  const boton = form.querySelector("button"), estado = $("#estado");
+  const datos = Object.fromEntries(new FormData(form));
+  if (datos._honey) return;
+  const url = new URLSearchParams(location.search);
+  ["gclid","utm_source","utm_campaign","utm_term"].forEach(k => { if (url.get(k)) datos[k] = url.get(k); });
+  datos._subject = "Nueva consulta desde la web BSE";
+  datos._template = "table";
+  boton.disabled = true;
+  estado.textContent = "Enviando…";
+  try {
+    const r = await fetch("https://formsubmit.co/ajax/" + CONFIG.email, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(datos)
+    });
+    const j = await r.json();
+    if (!r.ok || String(j.success) !== "true") throw new Error(j.message);
+    conversion(CONFIG.conversionFormulario);
+    form.hidden = true;
+    $("#gracias").hidden = false;
+    $("#gracias").focus();
+  } catch (err) {
+    estado.textContent = "No pudimos enviar el formulario. Escribinos a " + CONFIG.email + " o llamanos al " + CONFIG.telefono + ".";
+    boton.disabled = false;
+  }
+});
+</script>
+</body>
+</html>
